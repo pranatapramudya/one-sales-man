@@ -18,6 +18,8 @@ jobs:
       DIRECT_URL: ${{ secrets.DIRECT_URL || secrets.DATABASE_URL }}
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL || 'prana@pjtechumkm.com' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       EMAIL_DAILY_LIMIT: "50"
       EMAIL_DELAY_MS: "5000"
       HUSKY: "0"
@@ -37,6 +39,26 @@ jobs:
 
       - name: Generate Prisma Client
         run: npx prisma generate
+
+      - name: Pre-flight Check & Create .env
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::❌ Secret DATABASE_URL belum di-set di GitHub Secrets!"
+            exit 1
+          fi
+          if [ -z "$RESEND_API_KEY" ]; then
+            echo "::error::❌ Secret RESEND_API_KEY belum di-set di GitHub Secrets!"
+            exit 1
+          fi
+          echo "DATABASE_URL=$DATABASE_URL" >> .env
+          echo "DIRECT_URL=$DIRECT_URL" >> .env
+          echo "RESEND_API_KEY=$RESEND_API_KEY" >> .env
+          echo "RESEND_FROM_EMAIL=$RESEND_FROM_EMAIL" >> .env
+          echo "TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN" >> .env
+          echo "TELEGRAM_CHAT_ID=$TELEGRAM_CHAT_ID" >> .env
+          echo "EMAIL_DAILY_LIMIT=$EMAIL_DAILY_LIMIT" >> .env
+          echo "EMAIL_DELAY_MS=$EMAIL_DELAY_MS" >> .env
+          echo "✅ File .env berhasil dibuat dari GitHub Secrets."
 
       - name: Run Email Outreach Pipeline
         env:
