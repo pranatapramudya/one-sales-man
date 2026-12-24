@@ -1,0 +1,39 @@
+# Default: normalize text files to LF
+* text=auto eol=lf
+
+# Shell scripts & Git hooks
+*.sh text eol=lf
+.husky/* text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files — Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+
+# Binary files — Video & Audio
+*.mp4 binary
+*.webm binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+
+# Binary files — Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+# Binary files — Documents & Archives
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.zip binary
